@@ -1,0 +1,177 @@
+/* ============================================================
+   FARMCONNECT AI — COMPONENTS CSS
+   ============================================================ */
+
+/* -------- TRUST SCORE INDICATOR -------- */
+.trust-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.trust-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.trust-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #a3e6be;
+  transition: width 0.8s ease;
+}
+.trust-label { font-size: 12px; font-weight: 700; }
+
+/* -------- STAR RATING (interactive) -------- */
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 16px;
+}
+.star-rating .star { color: var(--amber); }
+.star-rating .star.empty { color: #d1d5db; }
+
+/* -------- EMPTY STATE -------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+.empty-state-icon { font-size: 52px; margin-bottom: 10px; }
+.empty-state h3 { font-size: 16px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
+.empty-state p { font-size: 13px; }
+
+/* -------- SKELETON LOADER -------- */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+.skeleton-card {
+  height: 80px;
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+
+/* -------- PROGRESS BADGE -------- */
+.progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--green-xlight);
+  color: var(--green-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* -------- COUNT BADGE -------- */
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+/* -------- LANG: HINDI OVERRIDES -------- */
+body.lang-hi {
+  font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+}
+
+/* -------- PRICE TREND SELECTOR -------- */
+.trend-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.trend-chip {
+  flex: 1;
+  padding: 7px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.trend-chip.active { background: var(--green-primary); border-color: var(--green-primary); color: white; }
+
+/* -------- INFO ROW -------- */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { color: var(--text-secondary); font-weight: 500; }
+.info-val { font-weight: 700; color: var(--text-primary); }
+
+/* -------- CROP TAG -------- */
+.crop-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--earth-light);
+  color: var(--earth);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid #e0cfc4;
+}
+
+/* -------- AI TYPING INDICATOR -------- */
+.ai-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 0;
+}
+.ai-typing span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6366f1;
+  display: inline-block;
+  animation: aiDot 1.2s infinite;
+}
+.ai-typing span:nth-child(2) { animation-delay: 0.2s; }
+.ai-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+/* -------- SCROLLBAR GLOBAL -------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar { width: 4px; height: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* -------- MOBILE RESPONSIVE TWEAKS -------- */
+@media (max-width: 375px) {
+  .crops-grid { grid-template-columns: 1fr; }
+  .stats-row .stat-val { font-size: 18px; }
+  .perf-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* -------- FOCUS VISIBLE -------- */
+:focus-visible {
+  outline: 2px solid var(--green-primary);
+  outline-offset: 2px;
+}

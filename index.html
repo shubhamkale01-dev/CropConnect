@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>FarmConnect AI – Farmer to Buyer Marketplace</title>
+  <meta name="description" content="FarmConnect AI connects farmers directly with buyers with real-time price intelligence, trust scoring, and AI-powered price predictions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- ============================================================
+       APP SHELL
+  ============================================================ -->
+  <div id="app">
+
+    <!-- ===== SPLASH SCREEN ===== -->
+    <div id="splash-screen" class="splash">
+      <div class="splash-content">
+        <div class="splash-logo">
+          <div class="logo-icon">🌾</div>
+          <h1 class="splash-title">FarmConnect <span>AI</span></h1>
+          <p class="splash-sub" data-en="Empowering Farmers. Connecting Markets." data-hi="किसानों को सशक्त बनाना। बाज़ार जोड़ना।">Empowering Farmers. Connecting Markets.</p>
+        </div>
+        <div class="splash-loader">
+          <div class="loader-bar"><div class="loader-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AUTH SCREEN ===== -->
+    <div id="auth-screen" class="screen hidden">
+      <div class="auth-header">
+        <div class="app-logo-sm">🌾 FarmConnect <span>AI</span></div>
+        <button id="lang-toggle-auth" class="lang-btn">हिंदी</button>
+      </div>
+      <div class="auth-hero">
+        <div class="auth-illustration">🌱</div>
+        <h2 data-en="Welcome! Let's get started" data-hi="स्वागत है! शुरू करते हैं">Welcome! Let's get started</h2>
+        <p data-en="Connect farmers & buyers directly" data-hi="किसान और खरीदारों को सीधे जोड़ें">Connect farmers &amp; buyers directly</p>
+      </div>
+      <div class="auth-card">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login" data-en="Login" data-hi="लॉगिन">Login</button>
+          <button class="auth-tab" data-tab="signup" data-en="Sign Up" data-hi="साइन अप">Sign Up</button>
+        </div>
+        <!-- Login Form -->
+        <div id="login-form" class="auth-form">
+          <div class="input-group">
+            <span class="input-icon">📱</span>
+            <input type="tel" id="login-phone" placeholder="Mobile Number" maxlength="10" data-en-placeholder="Mobile Number" data-hi-placeholder="मोबाइल नंबर" />
+          </div>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-otp" placeholder="OTP / Password" data-en-placeholder="OTP / Password" data-hi-placeholder="ओटीपी / पासवर्ड" />
+          </div>
+          <button class="btn-primary full-width" id="login-btn" onclick="AppAuth.login()">
+            <span data-en="Login" data-hi="लॉगिन">Login</span> →
+          </button>
+          <p class="demo-hint" data-en="Demo: use any number + any OTP" data-hi="डेमो: कोई भी नंबर + कोई भी ओटीपी">Demo: use any number + any OTP</p>
+        </div>
+        <!-- Signup Form -->
+        <div id="signup-form" class="auth-form hidden">
+          <div class="input-group">
+            <span class="input-icon">👤</span>
+            <input type="text" id="signup-name" placeholder="Full Name" data-en-placeholder="Full Name" data-hi-placeholder="पूरा नाम" />
+          </div>
+          <div class="input-group">
+            <span class="input-icon">📱</span>
+            <input type="tel" id="signup-phone" placeholder="Mobile Number" maxlength="10" data-en-placeholder="Mobile Number" data-hi-placeholder="मोबाइल नंबर" />
+          </div>
+          <div class="role-select">
+            <p data-en="I am a:" data-hi="मैं हूँ:">I am a:</p>
+            <div class="role-cards">
+              <div class="role-card active" data-role="farmer">
+                <span class="role-icon">🧑‍🌾</span>
+                <span data-en="Farmer" data-hi="किसान">Farmer</span>
+              </div>
+              <div class="role-card" data-role="buyer">
+                <span class="role-icon">🛒</span>
+                <span data-en="Buyer" data-hi="खरीदार">Buyer</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary full-width" id="signup-btn" onclick="AppAuth.signup()">
+            <span data-en="Create Account" data-hi="खाता बनाएं">Create Account</span> →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== FARMER DASHBOARD ===== -->
+    <div id="farmer-screen" class="screen hidden">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <div class="avatar" id="farmer-avatar">🧑‍🌾</div>
+          <div>
+            <div class="username" id="farmer-name">Ramesh Kumar</div>
+            <div class="user-role-tag farmer-tag" data-en="Farmer" data-hi="किसान">Farmer</div>
+          </div>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" id="notif-btn-farmer" onclick="Notifications.toggle('farmer')" title="Notifications">
+            🔔<span class="badge" id="farmer-notif-badge">3</span>
+          </button>
+          <button class="lang-btn" id="lang-toggle-farmer">हिंदी</button>
+          <button class="icon-btn" onclick="AppAuth.logout()" title="Logout">🚪</button>
+        </div>
+      </header>
+
+      <!-- Notification Panel -->
+      <div id="notif-panel-farmer" class="notif-panel hidden">
+        <div class="notif-header"><span data-en="Notifications" data-hi="सूचनाएं">Notifications</span> <button onclick="Notifications.toggle('farmer')">✕</button></div>
+        <div id="notif-list-farmer" class="notif-list"></div>
+      </div>
+
+      <!-- Bottom Nav -->
+      <nav class="bottom-nav" id="farmer-nav">
+        <button class="nav-item active" data-screen="farmer-home" onclick="FarmerApp.navigate('home')">
+          <span class="nav-icon">🏠</span><span class="nav-label" data-en="Home" data-hi="होम">Home</span>
+        </button>
+        <button class="nav-item" data-screen="farmer-market" onclick="FarmerApp.navigate('market')">
+          <span class="nav-icon">📊</span><span class="nav-label" data-en="Market" data-hi="बाज़ार">Market</span>
+        </button>
+        <button class="nav-item" data-screen="farmer-add" onclick="FarmerApp.navigate('add')">
+          <span class="nav-icon add-btn-nav">➕</span><span class="nav-label" data-en="Add" data-hi="जोड़ें">Add</span>
+        </button>
+        <button class="nav-item" data-screen="farmer-offers" onclick="FarmerApp.navigate('offers')">
+          <span class="nav-icon">📩</span><span class="nav-label" data-en="Offers" data-hi="ऑफर">Offers</span>
+        </button>
+        <button class="nav-item" data-screen="farmer-profile" onclick="FarmerApp.navigate('profile')">
+          <span class="nav-icon">👤</span><span class="nav-label" data-en="Profile" data-hi="प्रोफाइल">Profile</span>
+        </button>
+      </nav>
+
+      <!-- Pages Container -->
+      <div class="page-container" id="farmer-pages">
+
+        <!-- HOME PAGE -->
+        <div class="page active" id="farmer-home">
+          <div class="page-scroll">
+            <div class="greeting-card">
+              <div>
+                <h2 id="farmer-greeting" data-en="Good Morning, Ramesh! 🌅" data-hi="सुप्रभात, रमेश! 🌅">Good Morning, Ramesh! 🌅</h2>
+                <p data-en="Today is a great day to sell." data-hi="आज बेचने का अच्छा दिन है।">Today is a great day to sell.</p>
+              </div>
+              <div class="weather-widget">☀️ <span>28°C</span></div>
+            </div>
+            <!-- Stats Row -->
+            <div class="stats-row">
+              <div class="stat-card green">
+                <div class="stat-icon">📦</div>
+                <div class="stat-val" id="farmer-listings-count">4</div>
+                <div class="stat-label" data-en="Listings" data-hi="लिस्टिंग">Listings</div>
+              </div>
+              <div class="stat-card amber">
+                <div class="stat-icon">📩</div>
+                <div class="stat-val" id="farmer-offers-count">7</div>
+                <div class="stat-label" data-en="Offers" data-hi="ऑफर">Offers</div>
+              </div>
+              <div class="stat-card blue">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-val">4.7</div>
+                <div class="stat-label" data-en="Rating" data-hi="रेटिंग">Rating</div>
+              </div>
+            </div>
+            <!-- Quick Actions -->
+            <div class="section-title" data-en="Quick Actions" data-hi="त्वरित क्रियाएं">Quick Actions</div>
+            <div class="quick-actions">
+              <button class="qa-btn" onclick="FarmerApp.navigate('add')">
+                <span class="qa-icon">🌾</span><span data-en="Add Crop" data-hi="फसल जोड़ें">Add Crop</span>
+              </button>
+              <button class="qa-btn" onclick="FarmerApp.navigate('market')">
+                <span class="qa-icon">📈</span><span data-en="Market Price" data-hi="बाज़ार भाव">Market Price</span>
+              </button>
+              <button class="qa-btn" onclick="FarmerApp.navigate('offers')">
+                <span class="qa-icon">🤝</span><span data-en="View Offers" data-hi="ऑफर देखें">View Offers</span>
+              </button>
+              <button class="qa-btn" onclick="FarmerApp.navigate('profile')">
+                <span class="qa-icon">⭐</span><span data-en="My Rating" data-hi="मेरी रेटिंग">My Rating</span>
+              </button>
+            </div>
+            <!-- My Listings -->
+            <div class="section-title" data-en="My Listings" data-hi="मेरी लिस्टिंग">My Listings</div>
+            <div id="farmer-listings-list" class="listings-list"></div>
+            <!-- Price Trend Chart -->
+            <div class="section-title" data-en="Price Trends" data-hi="मूल्य रुझान">Price Trends</div>
+            <div class="chart-card">
+              <canvas id="priceTrendChart" width="350" height="160"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKET PAGE -->
+        <div class="page" id="farmer-market">
+          <div class="page-scroll">
+            <div class="section-title" data-en="Live Market Prices" data-hi="लाइव बाज़ार भाव">Live Market Prices</div>
+            <div class="market-ticker" id="market-ticker"></div>
+            <div id="market-prices-list" class="market-list"></div>
+            <!-- AI Suggestion -->
+            <div class="ai-suggestion-card" id="ai-card">
+              <div class="ai-header">
+                <span class="ai-badge">🤖 AI</span>
+                <span data-en="Price Prediction" data-hi="मूल्य भविष्यवाणी">Price Prediction</span>
+              </div>
+              <div id="ai-suggestion-text" class="ai-text">
+                <p data-en="Select a crop above to get AI price suggestion" data-hi="AI मूल्य सुझाव के लिए ऊपर फसल चुनें">Select a crop above to get AI price suggestion</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADD PRODUCT PAGE -->
+        <div class="page" id="farmer-add">
+          <div class="page-scroll">
+            <div class="section-title" data-en="Add New Crop Listing" data-hi="नई फसल लिस्टिंग जोड़ें">Add New Crop Listing</div>
+            <div class="form-card">
+              <div class="form-group">
+                <label data-en="Crop Name" data-hi="फसल का नाम">Crop Name</label>
+                <div class="input-with-voice">
+                  <select id="add-crop-name" class="form-select">
+                    <option value="">Select Crop / फसल चुनें</option>
+                    <option value="Wheat">🌾 Wheat / गेहूं</option>
+                    <option value="Rice">🍚 Rice / चावल</option>
+                    <option value="Tomato">🍅 Tomato / टमाटर</option>
+                    <option value="Onion">🧅 Onion / प्याज</option>
+                    <option value="Potato">🥔 Potato / आलू</option>
+                    <option value="Corn">🌽 Corn / मक्का</option>
+                    <option value="Soybean">🫘 Soybean / सोयाबीन</option>
+                    <option value="Cotton">🏵️ Cotton / कपास</option>
+                    <option value="Sugarcane">🎋 Sugarcane / गन्ना</option>
+                    <option value="Mango">🥭 Mango / आम</option>
+                  </select>
+                  <button class="voice-btn" onclick="VoiceInput.start()" title="Voice Input">🎤</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label data-en="Quantity (Quintals)" data-hi="मात्रा (क्विंटल)">Quantity (Quintals)</label>
+                <input type="number" id="add-qty" class="form-input" placeholder="e.g. 50" min="1" />
+              </div>
+              <div class="form-group">
+                <label data-en="Location / Village" data-hi="स्थान / गांव">Location / Village</label>
+                <input type="text" id="add-location" class="form-input" placeholder="e.g. Nagpur, Maharashtra" data-en-placeholder="e.g. Nagpur, Maharashtra" data-hi-placeholder="जैसे नागपुर, महाराष्ट्र" />
+              </div>
+              <div class="form-group">
+                <label data-en="Expected Price (₹/Quintal)" data-hi="अपेक्षित मूल्य (₹/क्विंटल)">Expected Price (₹/Quintal)</label>
+                <input type="number" id="add-price" class="form-input" placeholder="e.g. 2500" min="1" />
+              </div>
+              <div class="form-group">
+                <label data-en="Description (optional)" data-hi="विवरण (वैकल्पिक)">Description (optional)</label>
+                <textarea id="add-desc" class="form-input form-textarea" placeholder="Freshly harvested, grade A quality..." rows="2"></textarea>
+              </div>
+              <!-- AI Price Suggestion Button -->
+              <button class="btn-secondary full-width" onclick="FarmerApp.getAISuggestion()" style="margin-bottom:10px">
+                🤖 <span data-en="Get AI Price Suggestion" data-hi="AI मूल्य सुझाव पाएं">Get AI Price Suggestion</span>
+              </button>
+              <div id="ai-price-hint" class="ai-hint hidden"></div>
+              <button class="btn-primary full-width" onclick="FarmerApp.addListing()">
+                ✅ <span data-en="List My Crop" data-hi="मेरी फसल सूचीबद्ध करें">List My Crop</span>
+              </button>
+            </div>
+            <!-- Voice Input Modal -->
+            <div id="voice-modal" class="modal hidden">
+              <div class="modal-card">
+                <div class="voice-animation">
+                  <div class="voice-ring r1"></div>
+                  <div class="voice-ring r2"></div>
+                  <div class="voice-ring r3"></div>
+                  <span class="voice-mic">🎤</span>
+                </div>
+                <p data-en="Listening... Say your crop name" data-hi="सुन रहे हैं... अपनी फसल का नाम बोलें">Listening... Say your crop name</p>
+                <div id="voice-result" class="voice-result"></div>
+                <button class="btn-outline" onclick="VoiceInput.stop()"><span data-en="Stop" data-hi="रोकें">Stop</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- OFFERS PAGE -->
+        <div class="page" id="farmer-offers">
+          <div class="page-scroll">
+            <div class="section-title" data-en="Incoming Offers" data-hi="आने वाले ऑफर">Incoming Offers</div>
+            <div class="offers-filter">
+              <button class="filter-chip active" onclick="FarmerApp.filterOffers('all')" data-en="All" data-hi="सभी">All</button>
+              <button class="filter-chip" onclick="FarmerApp.filterOffers('pending')" data-en="Pending" data-hi="लंबित">Pending</button>
+              <button class="filter-chip" onclick="FarmerApp.filterOffers('accepted')" data-en="Accepted" data-hi="स्वीकृत">Accepted</button>
+              <button class="filter-chip" onclick="FarmerApp.filterOffers('rejected')" data-en="Rejected" data-hi="अस्वीकृत">Rejected</button>
+            </div>
+            <div id="farmer-offers-list" class="offers-list"></div>
+          </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div class="page" id="farmer-profile">
+          <div class="page-scroll">
+            <div class="profile-header-card">
+              <div class="profile-avatar-big">🧑‍🌾</div>
+              <div class="profile-info">
+                <h2 id="fp-name">Ramesh Kumar</h2>
+                <p id="fp-phone">📱 +91 98765 43210</p>
+                <div class="trust-badge">
+                  <span class="trust-icon">🛡️</span>
+                  <span data-en="Trust Score:" data-hi="विश्वास स्कोर:">Trust Score:</span>
+                  <span class="trust-score" id="farmer-trust">4.7 ⭐</span>
+                </div>
+              </div>
+            </div>
+            <div class="section-title" data-en="My Performance" data-hi="मेरा प्रदर्शन">My Performance</div>
+            <div class="perf-grid">
+              <div class="perf-item"><div class="perf-val" id="perf-sales">12</div><div class="perf-label" data-en="Crops Sold" data-hi="बेची गई फसल">Crops Sold</div></div>
+              <div class="perf-item"><div class="perf-val" id="perf-reviews">28</div><div class="perf-label" data-en="Reviews" data-hi="समीक्षाएं">Reviews</div></div>
+              <div class="perf-item"><div class="perf-val">₹2.4L</div><div class="perf-label" data-en="Earned" data-hi="कमाई">Earned</div></div>
+            </div>
+            <div class="section-title" data-en="Rate a Recent Buyer" data-hi="हाल के खरीदार को रेट करें">Rate a Recent Buyer</div>
+            <div id="farmer-rate-buyer" class="rate-section"></div>
+            <div class="section-title" data-en="My Reviews" data-hi="मेरी समीक्षाएं">My Reviews</div>
+            <div id="farmer-reviews" class="reviews-list"></div>
+            <button class="btn-danger full-width" onclick="AppAuth.logout()" style="margin-top:20px">
+              🚪 <span data-en="Logout" data-hi="लॉगआउट">Logout</span>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- end farmer-pages -->
+    </div><!-- end farmer-screen -->
+
+    <!-- ===== BUYER DASHBOARD ===== -->
+    <div id="buyer-screen" class="screen hidden">
+      <header class="top-bar buyer-bar">
+        <div class="top-bar-left">
+          <div class="avatar buyer-avatar">🛒</div>
+          <div>
+            <div class="username" id="buyer-name">Suresh Singh</div>
+            <div class="user-role-tag buyer-tag" data-en="Buyer" data-hi="खरीदार">Buyer</div>
+          </div>
+        </div>
+        <div class="top-bar-right">
+          <button class="icon-btn" id="notif-btn-buyer" onclick="Notifications.toggle('buyer')" title="Notifications">
+            🔔<span class="badge" id="buyer-notif-badge">2</span>
+          </button>
+          <button class="lang-btn" id="lang-toggle-buyer">हिंदी</button>
+          <button class="icon-btn" onclick="AppAuth.logout()" title="Logout">🚪</button>
+        </div>
+      </header>
+
+      <div id="notif-panel-buyer" class="notif-panel hidden">
+        <div class="notif-header"><span data-en="Notifications" data-hi="सूचनाएं">Notifications</span> <button onclick="Notifications.toggle('buyer')">✕</button></div>
+        <div id="notif-list-buyer" class="notif-list"></div>
+      </div>
+
+      <nav class="bottom-nav buyer-nav" id="buyer-nav">
+        <button class="nav-item active" data-screen="buyer-browse" onclick="BuyerApp.navigate('browse')">
+          <span class="nav-icon">🛒</span><span class="nav-label" data-en="Browse" data-hi="ब्राउज़">Browse</span>
+        </button>
+        <button class="nav-item" data-screen="buyer-offers" onclick="BuyerApp.navigate('offers')">
+          <span class="nav-icon">📋</span><span class="nav-label" data-en="My Bids" data-hi="मेरी बोलियां">My Bids</span>
+        </button>
+        <button class="nav-item" data-screen="buyer-market" onclick="BuyerApp.navigate('market')">
+          <span class="nav-icon">📊</span><span class="nav-label" data-en="Prices" data-hi="कीमतें">Prices</span>
+        </button>
+        <button class="nav-item" data-screen="buyer-profile" onclick="BuyerApp.navigate('profile')">
+          <span class="nav-icon">👤</span><span class="nav-label" data-en="Profile" data-hi="प्रोफाइल">Profile</span>
+        </button>
+      </nav>
+
+      <div class="page-container" id="buyer-pages">
+
+        <!-- BROWSE PAGE -->
+        <div class="page active" id="buyer-browse">
+          <div class="page-scroll">
+            <div class="search-bar-wrap">
+              <div class="search-bar">
+                <span>🔍</span>
+                <input type="text" id="crop-search" placeholder="Search crops..." data-en-placeholder="Search crops..." data-hi-placeholder="फसलें खोजें..." oninput="BuyerApp.filterCrops()" />
+              </div>
+            </div>
+            <!-- Filters -->
+            <div class="filter-row">
+              <select id="filter-crop" class="filter-select" onchange="BuyerApp.filterCrops()">
+                <option value="">All Crops 🌾</option>
+                <option value="Wheat">🌾 Wheat</option>
+                <option value="Rice">🍚 Rice</option>
+                <option value="Tomato">🍅 Tomato</option>
+                <option value="Onion">🧅 Onion</option>
+                <option value="Potato">🥔 Potato</option>
+                <option value="Corn">🌽 Corn</option>
+                <option value="Soybean">🫘 Soybean</option>
+                <option value="Cotton">🏵️ Cotton</option>
+                <option value="Sugarcane">🎋 Sugarcane</option>
+                <option value="Mango">🥭 Mango</option>
+              </select>
+              <select id="filter-location" class="filter-select" onchange="BuyerApp.filterCrops()">
+                <option value="">All Locations 📍</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Punjab">Punjab</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="MP">Madhya Pradesh</option>
+                <option value="Karnataka">Karnataka</option>
+              </select>
+              <select id="filter-price" class="filter-select" onchange="BuyerApp.filterCrops()">
+                <option value="">Any Price 💰</option>
+                <option value="low">Under ₹2000</option>
+                <option value="mid">₹2000–₹4000</option>
+                <option value="high">Above ₹4000</option>
+              </select>
+            </div>
+            <div id="crops-grid" class="crops-grid"></div>
+          </div>
+        </div>
+
+        <!-- BID MODAL -->
+        <div id="bid-modal" class="modal hidden">
+          <div class="modal-card">
+            <h3 data-en="Place Offer / Bid" data-hi="ऑफर / बोली लगाएं">Place Offer / Bid</h3>
+            <div class="bid-crop-info" id="bid-crop-info"></div>
+            <div class="form-group">
+              <label data-en="Your Offer Price (₹/Quintal)" data-hi="आपकी ऑफर कीमत (₹/क्विंटल)">Your Offer Price (₹/Quintal)</label>
+              <input type="number" id="bid-price" class="form-input" placeholder="Enter your price" />
+            </div>
+            <div class="form-group">
+              <label data-en="Quantity needed (Quintals)" data-hi="आवश्यक मात्रा (क्विंटल)">Quantity needed (Quintals)</label>
+              <input type="number" id="bid-qty" class="form-input" placeholder="Enter quantity" />
+            </div>
+            <div class="modal-actions">
+              <button class="btn-outline" onclick="BuyerApp.closeBidModal()"><span data-en="Cancel" data-hi="रद्द करें">Cancel</span></button>
+              <button class="btn-primary" onclick="BuyerApp.submitBid()"><span data-en="Submit Offer" data-hi="ऑफर सबमिट करें">Submit Offer</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MY BIDS PAGE -->
+        <div class="page" id="buyer-offers">
+          <div class="page-scroll">
+            <div class="section-title" data-en="My Bids & Offers" data-hi="मेरी बोलियां और ऑफर">My Bids & Offers</div>
+            <div id="buyer-bids-list" class="offers-list"></div>
+          </div>
+        </div>
+
+        <!-- MARKET PRICES PAGE -->
+        <div class="page" id="buyer-market">
+          <div class="page-scroll">
+            <div class="section-title" data-en="Market Price Intelligence" data-hi="बाज़ार मूल्य बुद्धिमत्ता">Market Price Intelligence</div>
+            <div class="market-ticker" id="buyer-market-ticker"></div>
+            <div id="buyer-market-prices" class="market-list"></div>
+            <div class="section-title" data-en="Price Trends" data-hi="मूल्य रुझान">Price Trends</div>
+            <div class="chart-card">
+              <canvas id="buyerPriceTrendChart" width="350" height="160"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUYER PROFILE PAGE -->
+        <div class="page" id="buyer-profile">
+          <div class="page-scroll">
+            <div class="profile-header-card buyer-profile-card">
+              <div class="profile-avatar-big">🛒</div>
+              <div class="profile-info">
+                <h2 id="bp-name">Suresh Singh</h2>
+                <p id="bp-phone">📱 +91 87654 32109</p>
+                <div class="trust-badge">
+                  <span class="trust-icon">🛡️</span>
+                  <span data-en="Trust Score:" data-hi="विश्वास स्कोर:">Trust Score:</span>
+                  <span class="trust-score buyer-trust" id="buyer-trust">4.5 ⭐</span>
+                </div>
+              </div>
+            </div>
+            <div class="section-title" data-en="My Purchases" data-hi="मेरी खरीदारी">My Purchases</div>
+            <div class="perf-grid">
+              <div class="perf-item buyer-perf"><div class="perf-val">8</div><div class="perf-label" data-en="Purchases" data-hi="खरीदारी">Purchases</div></div>
+              <div class="perf-item buyer-perf"><div class="perf-val">15</div><div class="perf-label" data-en="Reviews Given" data-hi="दी गई समीक्षाएं">Reviews Given</div></div>
+              <div class="perf-item buyer-perf"><div class="perf-val">₹8.1L</div><div class="perf-label" data-en="Spent" data-hi="खर्च">Spent</div></div>
+            </div>
+            <div class="section-title" data-en="Rate a Recent Farmer" data-hi="हाल के किसान को रेट करें">Rate a Recent Farmer</div>
+            <div id="buyer-rate-farmer" class="rate-section"></div>
+            <div class="section-title" data-en="My Reviews" data-hi="मेरी समीक्षाएं">My Reviews</div>
+            <div id="buyer-reviews" class="reviews-list"></div>
+            <button class="btn-danger full-width" onclick="AppAuth.logout()" style="margin-top:20px">
+              🚪 <span data-en="Logout" data-hi="लॉगआउट">Logout</span>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- end buyer-pages -->
+    </div><!-- end buyer-screen -->
+
+    <!-- ===== TOAST ===== -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div><!-- end #app -->
+
+  <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/farmer.js"></script>
+  <script src="js/buyer.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
